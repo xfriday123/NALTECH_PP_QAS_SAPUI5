@@ -1,0 +1,88 @@
+_schema-version: "3.2"
+ID: sapui5-nt-pp-qas
+version: 0.0.1
+modules:
+  - name: sapui5-nt-pp-qas-approuter
+    type: approuter.nodejs
+    path: sapui5-nt-pp-qas-approuter
+    requires:
+      - name: sapui5-nt-pp-qas_html_repo_runtime
+      - name: uaa_sapui5-nt-pp-qas
+      - name: sapui5-nt-pp-qas-destination-service
+      - name: sapui5-nt-pp-qas-connectivity
+        group: destinations
+        properties:
+          forwardAuthToken: false
+          name: ui5
+          url: https://ui5.sap.com
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+  - name: sapui5-nt-pp-qas_ui_deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: sapui5-nt-pp-qas_html_repo_host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - nsntppuisapui5ntppqas.zip
+          name: nsntppuisapui5ntppqas
+          target-path: resources/
+  - name: nsntppuisapui5ntppqas
+    type: html5
+    path: ui-sapui5-nt-pp-qas
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+resources:
+  - name: sapui5-nt-pp-qas_html_repo_runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+  - name: uaa_sapui5-nt-pp-qas
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-name: sapui5-nt-pp-qas-xsuaa-service
+      service-plan: application
+  - name: sapui5-nt-pp-qas_html_repo_host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: sapui5-nt-pp-qas-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: false
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+            existing_destinations_policy: update
+        version: 1.0.0
+      service: destination
+      service-name: sapui5-nt-pp-qas-destination-service
+      service-plan: lite
+  - name: sapui5-nt-pp-qas-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: Connectivity
+      service-name: sapui5-nt-pp-qas-connectivity-service
+      service-plan: lite
+parameters:
+  deploy_mode: html5-repo

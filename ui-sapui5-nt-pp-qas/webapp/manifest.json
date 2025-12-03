@@ -1,0 +1,259 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "nsntpp.uisapui5ntppqas",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.14.1",
+      "toolsId": "c53ab256-a29b-454c-ad27-1b6251fbee34"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.125.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "nsntpp.uisapui5ntppqas.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "nsntpp.uisapui5ntppqas.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "vista_inicio",
+          "pattern": "vista_inicio",
+          "target": [
+            "vista_inicio"
+          ]
+        },
+        {
+          "name": "Vista_Administrador_Usuarios",
+          "pattern": "Vista_Administrador_Usuarios",
+          "target": [
+            "Vista_Administrador_Usuarios"
+          ]
+        },
+        {
+          "name": "Vista_Menu_Principal",
+          "pattern": "Vista_Menu_Principal",
+          "target": [
+            "Vista_Menu_Principal"
+          ]
+        },
+        {
+          "name": "Vista_Registro_Factura_Sin_Vale",
+          "pattern": "Vista_Registro_Factura_Sin_Vale",
+          "target": [
+            "Vista_Registro_Factura_Sin_Vale"
+          ]
+        },
+        {
+          "name": "Vista_Registro_Factura_Sin_Vale_E",
+          "pattern": "Vista_Registro_Factura_Sin_Vale_E",
+          "target": [
+            "Vista_Registro_Factura_Sin_Vale_E"
+          ]
+        },
+        {
+          "name": "Vista_Registro_Factura",
+          "pattern": "Vista_Registro_Factura",
+          "target": [
+            "Vista_Registro_Factura"
+          ]
+        },
+        {
+          "name": "Vista_Registro_Factura_E",
+          "pattern": "Vista_Registro_Factura_E",
+          "target": [
+            "Vista_Registro_Factura_E"
+          ]
+        },
+        {
+          "name": "Vista_Registro_PedConDev",
+          "pattern": "Vista_Registro_PedConDev",
+          "target": [
+            "Vista_Registro_PedConDev"
+          ]
+        },
+        {
+          "name": "Vista_Registro_PedConDev_E",
+          "pattern": "Vista_Registro_PedConDev_E",
+          "target": [
+            "Vista_Registro_PedConDev_E"
+          ]
+        },
+        {
+          "name": "Vista_Reporte_Fac_Registradas",
+          "pattern": "Vista_Reporte_Fac_Registradas",
+          "target": [
+            "Vista_Reporte_Fac_Registradas"
+          ]
+        },
+        {
+          "name": "Vista_Reporte_Factura",
+          "pattern": "Vista_Reporte_Factura",
+          "target": [
+            "Vista_Reporte_Factura"
+          ]
+        },
+        {
+          "name": "Vista_Reporte_Vale",
+          "pattern": "Vista_Reporte_Vale",
+          "target": [
+            "Vista_Reporte_Vale"
+          ]
+        }
+      ],
+      "targets": {
+        "vista_inicio": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "vista_inicio",
+          "viewName": "vista_inicio"
+        },
+        "Vista_Administrador_Usuarios": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Administrador_Usuarios",
+          "viewName": "Vista_Administrador_Usuarios"
+        },
+        "Vista_Menu_Principal": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Menu_Principal",
+          "viewName": "Vista_Menu_Principal"
+        },
+        "Vista_Registro_Factura_Sin_Vale": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_Factura_Sin_Vale",
+          "viewName": "Vista_Registro_Factura_Sin_Vale"
+        },
+        "Vista_Registro_Factura_Sin_Vale_E": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_Factura_Sin_Vale_E",
+          "viewName": "Vista_Registro_Factura_Sin_Vale_E"
+        },
+        "Vista_Registro_Factura": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_Factura",
+          "viewName": "Vista_Registro_Factura"
+        },
+        "Vista_Registro_Factura_E": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_Factura_E",
+          "viewName": "Vista_Registro_Factura_E"
+        },
+        "Vista_Registro_PedConDev": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_PedConDev",
+          "viewName": "Vista_Registro_PedConDev"
+        },
+        "Vista_Registro_PedConDev_E": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Registro_PedConDev_E",
+          "viewName": "Vista_Registro_PedConDev_E"
+        },
+        "Vista_Reporte_Fac_Registradas": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Reporte_Fac_Registradas",
+          "viewName": "Vista_Reporte_Fac_Registradas"
+        },
+        "Vista_Reporte_Factura": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Reporte_Factura",
+          "viewName": "Vista_Reporte_Factura"
+        },
+        "Vista_Reporte_Vale": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Reporte_Vale",
+          "viewName": "Vista_Reporte_Vale"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "nsntpp.uisapui5ntppqas.view.Vista_Menu_Principal",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

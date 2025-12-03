@@ -1,0 +1,17 @@
+{
+	"default": {
+		"_sap_uxap_ObjectPageLayout_FooterHeight": "3rem",
+		"_sap_uxap_ObjectPageLayout_FooterHeight_Compact": "2.5rem",
+		"_sap_uxap_ObjectPageLayout_FooterMarginBottom": "0.5rem",
+		"_sap_uxap_ObjectPageSection_HeaderBorderColor": "#48c4af",
+		"_sap_uxap_ObjectPageSection_TitleBorderColor": "#16433c",
+		"_sap_uxap_ObjectPageSubSection_BorderColor": "#48c4af"
+	},
+	"scopes": {
+		"sapContrast": {
+			"_sap_uxap_ObjectPageSection_HeaderBorderColor": "#435668",
+			"_sap_uxap_ObjectPageSection_TitleBorderColor": "#9dafc0",
+			"_sap_uxap_ObjectPageSubSection_BorderColor": "#435668"
+		}
+	}
+}

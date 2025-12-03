@@ -1,0 +1,16 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/ui/export.sap_belize_plus": "1.127.0",
+		"UI5.sap/ui/export": "1.127.0",
+		"UI5": "1.127.1"
+	},
+	"sEntity": "Theme",
+	"sId": "theme_smp_naltech--Contrast",
+	"oExtends": "UI5.sap/ui/export.sap_belize_plus",
+	"aBundled": [
+		"theme_smp_naltech"
+	],
+	"sType": "ABSTRACT",
+	"sThemability": "PRIVATE",
+	"sReleaseStage": "GENERAL_AVAILABILITY"
+}

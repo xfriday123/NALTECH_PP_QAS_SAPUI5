@@ -1,0 +1,9 @@
+{
+	"default": {
+		"_sap_f_Card_BorderRadius": ".25rem",
+		"decisionDialogHeaderHeight": "5rem"
+	},
+	"scopes": {
+		"sapContrast": {}
+	}
+}

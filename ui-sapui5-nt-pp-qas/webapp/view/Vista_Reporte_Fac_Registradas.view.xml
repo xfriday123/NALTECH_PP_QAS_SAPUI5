@@ -1,0 +1,123 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:tnt="sap.tnt"
+	xmlns:layout="sap.ui.layout" xmlns:a="sap.f" xmlns:tab="sap.ui.table"
+	controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Reporte_Fac_Registradas" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page showHeader="false">
+				<content>
+					<!-- <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo">
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="Start">
+                            <Image src="../img/sap-logo.svg" height="2rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+
+                        <FlexBox alignContent="Center" alignItems="Center"  justifyContent="Center">
+                            <Image src="../img/smart_provider_logo.png"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid"/>
+                            </layoutData>
+                        </FlexBox>
+                        
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="End">
+                            <MenuButton icon="sap-icon://customer" id="menu_but_panel_title" text="Bienvenido {myParam>/usuarioLogin}" type="Default" class="sapUiTinyMarginEnd">
+                                <layoutData>
+                                    <OverflowToolbarLayoutData priority="NeverOverflow" />
+                                </layoutData>
+                                <Menu>
+                                    <MenuItem text="Cerrar sesión - {myParam>/usuarioLoginDescripcionRuc}" icon="sap-icon://log" press="onPress_logout" />  
+                                </Menu>
+                            </MenuButton>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+                    </FlexBox> -->
+					<core:Fragment fragmentName="nsntpp.uisapui5ntppqas.view.fragments.header" type="XML" />
+
+					<FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo_seleccion">
+						<HBox alignItems="Center">
+							<Button class="sapUiTinyMargin" icon="sap-icon://navigation-left-arrow" press="btnRegresarMenu" type="Transparent" tooltip="Volver" /> 
+							<Label text="RUC de la empresa: {myParam>/usuarioRuc}" class="sapUiTinyMargin"/>
+						</HBox>
+
+						<Label class="sapUiTinyMargin font_bolder" text="Resumen de facturas registradas"/>
+						
+						<HBox alignItems="Center">
+							<Label text="RUC del proveedor: {myParam>/usuarioLogin}" class="sapUiTinyMargin"/>
+						</HBox>
+					</FlexBox>
+					
+
+					<layout:Grid defaultSpan="L12 M12 S12">
+						<layout:content>
+							<VBox>
+								<Toolbar height="auto" class="sapUiSmallMargin">
+									<core:Icon src="sap-icon://activity-items" alt="Cart" size="1.25rem"/>
+									<Title text="Tabla de Facturas ({myParam>/listResFacReg/length})" titleStyle="H3"/>
+									<ToolbarSpacer/> 
+								
+										<ToolbarSpacer/>
+									<VBox>
+										<Text text="Fecha desde"/>
+										<DatePicker id="idFecEmision"  valueFormat="yyyyMMdd" placeholder="Ingrese Fec. de Emisión" displayFormat="dd/MM/yyyy"
+											change="handleChange" />
+									</VBox>
+									<VBox>
+										<Text text="Fecha hasta"/>
+										<DatePicker id="idFecPago"  valueFormat="yyyyMMdd" placeholder="Ingrese Fec. de pago" displayFormat="dd/MM/yyyy"
+											change="handleChange"/>
+									</VBox>
+									<VBox>
+										<Text text=""/>
+										<Button text="Filtrar" icon="sap-icon://search" press="getDataResFacReg2" type="Transparent"/>
+									</VBox>
+									<VBox>
+										<Text text=""/>
+										<MenuButton type="Transparent" icon="sap-icon://excel-attachment">
+											<menu>
+												<Menu itemSelected="onMenuAction">
+													<items>
+														<MenuItem text="Exportar" press="onPressExcel"/>
+													</items>
+												</Menu>
+											</menu>
+										</MenuButton>
+									</VBox>
+								</Toolbar> 
+								
+								<Table id="idTableResFacReg" items="{myParam>/listResFacReg}" growing="true" growingThreshold="10" growingScrollToLoad="false"> 
+									<columns> <Column width="10%"><Text text="Estado" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Tipo de Carga" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Número Factura" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="F. de emisión" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="F. de registro" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="F. de pago" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Importe con IGV" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Total IGV" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Importe sin IGV" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="10%"><Text text="Moneda" class="myCustomText_table" /></Column> </columns>
+									<items>
+										<ColumnListItem vAlign="Middle" type="Navigation"> 
+											<cells> <Text text="{myParam>ESTADO2}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>TIPO_CARGA2}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>REFERENCIA}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>FC_FEC_EMISION}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>FC_FEC_REGISTRO}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>FEC_PAGO}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>TOTAL_CON_IGV}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>TOTAL_IGV}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>TOTAL_SIN_IGV}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>MONEDA}" class="myCustomText_table" /> </cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

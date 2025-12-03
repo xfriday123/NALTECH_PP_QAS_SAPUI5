@@ -1,0 +1,106 @@
+{
+    "welcomeFile": "/index.html",
+    "logout": {
+        "logoutEndpoint": "/logout",
+        "logoutPage": "/index.html"
+    },
+    "authenticationMethod": "route",
+    "routes": [
+        {
+            "source": "^/cpbl/(.*)$",
+            "target": "/$1",
+            "destination": "Capblsrv"
+        },
+        {
+            "source": "^/cpdb/(.*)$",
+            "target": "/$1",
+            "destination": "Capdbsrv"
+        },
+        {
+            "source": "^/s4h_tc/(.*)$",
+            "target": "/$1",
+            "destination": "SWD_QAS_230_RDOS_TC"
+        },
+        {
+            "source": "^/valToken/(.*)$",
+            "target": "/$1",
+            "destination": "oData_Obtener_Token_SUNAT"
+        },
+        {
+            "source": "^/WEB/(.*)$",
+            "target": "/$1",
+            "destination": "WebSunatService"
+        },
+        {
+            "source": "^/valSunat/(.*)$",
+            "target": "/$1",
+            "destination": "oData_Validar_Factura_SUNAT"
+        },
+        {
+            "source": "^/DocRedondos/(.*)$",
+            "target": "/$1",
+            "destination": "DocumentServiceRedondos"
+        },
+        {
+            "source": "^/METODO/(.*)$",
+            "target": "/$1",
+            "destination": "DocumentMethodPre"
+        },
+        {
+            "source": "^/DOCUMENT2/(.*)$",
+            "target": "/$1",
+            "destination": "DocumentServiceRedondosPRE"
+        },
+        {
+            "source": "^/odataent/odata2.svc/(.*)$",
+            "target": "/$1",
+            "destination": "Capdbsrvntchpp_qas"
+        },
+        {
+            "source": "^/services/userapi/(.*)$",
+            "target": "/$1",
+            "destination": "userapi"
+        },
+        {
+            "source": "^/dms/(.*)$",
+            "target": "/$1",
+            "destination": "DMSrvQAS"
+        },
+        {
+            "source": "^/dmsfm/(.*)$",
+            "target": "/$1",
+            "destination": "DMSrvFM"
+        },
+        {
+            "source": "^/logout$",
+            "target": "/nsntppuisapui5ntppqas/logout",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "none"
+        },
+        {
+            "source": "^/logout.html$",
+            "target": "/nsntppuisapui5ntppqas/logout.html",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "none",
+            "cacheControl": "no-cache, no-store, must-revalidate"
+        },
+        {
+            "source": "^/resources/(.*)$",
+            "target": "/nsntppuisapui5ntppqas/resources/$1",
+            "authenticationType": "none",
+            "destination": "ui5"
+        },
+        {
+            "source": "^/test-resources/(.*)$",
+            "target": "/nsntppuisapui5ntppqas/test-resources/$1",
+            "authenticationType": "none",
+            "destination": "ui5"
+        },
+        {
+            "source": "^(.*)$",
+            "target": "/nsntppuisapui5ntppqas/$1",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "xsuaa"
+        }
+    ]
+}

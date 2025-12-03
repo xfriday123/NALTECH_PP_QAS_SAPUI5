@@ -1,0 +1,187 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:m="sap.m" xmlns:layout="sap.ui.layout"
+	controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Menu_Principal" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App id="app">
+		<pages>
+			<Page title="Portal de Proveedores" titleAlignment="Center" class="page_background_img" showHeader="false">
+				<content>
+					<!-- <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo">
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="Start">
+								<Image src="../img/smart_provider_logo.png" height="1.6rem" class="sapUiTinyMarginTop"/>
+								<layoutData>
+									<FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+								</layoutData>
+							</FlexBox>
+                        <FlexBox alignContent="Center" alignItems="Center"  justifyContent="Center" >
+                            <Image src="../img/logo_naltech_4.png" class="sapUiTinyMarginTop" height="3rem"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid"/>
+                            </layoutData>
+                        </FlexBox>
+                        
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="End">
+                            <MenuButton icon="sap-icon://customer" id="menu_but_panel_title" text="Bienvenido {myParam>/usuarioLoginDescripcionRuc}" type="Default" class="sapUiTinyMarginEnd">
+                                <layoutData>
+                                    <OverflowToolbarLayoutData priority="NeverOverflow" />
+                                </layoutData>
+                                <Menu>
+                                    <MenuItem text="Cerrar sesión - {myParam>/usuarioLoginDescripcionRuc}" icon="sap-icon://log" press="onPress_logout" class="sapUiTinyMarginTop"/>  
+                                </Menu>
+                            </MenuButton>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+                    </FlexBox> -->
+					<core:Fragment fragmentName="nsntpp.uisapui5ntppqas.view.fragments.header" type="XML" />
+					
+<!-- 					<HBox height="80px">gg-21/08/2024
+					</HBox> -->
+					<HBox alignItems="Center" alignContent="Center" justifyContent="Center" wrap="Wrap" class="main-container">
+						<FlexBox class="sapUiLargeMarginBegin" alignContent="Center" alignItems="Center" justifyContent="Center">
+							<Panel width="24rem" height="390px" class="panel_radius sapUiLargeMarginBegin sapUiMediumMarginTop sapUiLargeMarginEnd">
+								<FlexBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginTop"> 
+									<Title text="Portal de Proveedores" titleStyle="H4" />
+								</FlexBox>
+
+								<FlexBox alignItems="Center" justifyContent="Center" class="sapUiMediumMargin"> 
+									<Text text="Selecciona la sociedad para la cual deseas obtener la información" />
+								</FlexBox>
+
+								<HBox renderType="Bare" alignItems="Start" justifyContent="Center">
+									<ComboBox id="idRUC" items="{ path: 'myParam>/listaEmpresasRUC'}" placeholder="- Seleccione RUC de la empresa" required="true"
+										width="250px" change="changeRucEvt" visible="true">
+										<core:Item key="{myParam>codigo}" text="{myParam>codigo} - {myParam>descripcion}"/>
+									</ComboBox>
+								</HBox>
+
+								<HBox renderType="Bare" alignItems="Center" justifyContent="Center">
+									<ComboBox id="idRUCProveedor" items="{ path: 'myParam>/listaProveedoresRUC'}" placeholder="- Seleccione RUC del proveedor"
+										required="true" width="250px" change="changeRucEvtProv" visible="true">
+										<core:Item key="{myParam>codigo}" text="{myParam>codigo} - {myParam>descripcion}"/>
+									</ComboBox>
+									<Input id="productInput" type="Text" placeholder="- Seleccione RUC del proveedor" width="250px" valueHelpRequest="handleValueHelp"
+										showValueHelp="true" valueHelpOnly="true" visible="false"></Input>
+									<core:Icon id="idRUCProveedorNoAdmin1" src="sap-icon://customer" class="size2" color="#ffffff" visible="false"></core:Icon>
+									<Title id="idRUCProveedorNoAdmin2" text="{myParam>/usuarioLogin} - {myParam>/usuarioLoginDescripcionRuc}"  visible="false" titleStyle="H5"/>
+								</HBox>
+
+								<FlexBox alignItems="Center" justifyContent="Center" class="sapUiTinyMargin">
+									<Text text="¿Necesita Ayuda?" class="text_green_tutorial"/>
+								</FlexBox>
+								<FlexBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBegin sapUiMediumMarginEnd">
+									<Text text="Accede a los manuales que tenemos para ti o mira un video instructivo de nuestro portal:" class="text_green_tutorial" />
+								</FlexBox>
+								<FlexBox  alignItems="Center" justifyContent="Center" class="sapUiTinyMargin"> 
+									<Button text="TUTORIALES" press=".onOpenDialog"/>
+								</FlexBox>
+							</Panel>
+
+							<HBox wrap="Wrap">
+								<GenericTile id="idItem1" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro suministros y servicios"
+									subheader="Carga XML" press="btnItemFacNew">
+									<TileContent>
+										<ImageContent src="sap-icon://expense-report"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem2" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro por misceláneos"
+									subheader="Carga XML" press="btnItemSinNew">
+									<TileContent>
+										<ImageContent src="sap-icon://batch-payments"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem3" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de Consignaciones" visible="false"
+									subheader="Carga XML" press="btnItemConsignacion">
+									<TileContent>
+										<ImageContent src="sap-icon://sales-quote"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem4" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro Nota Cred. sin pedido" visible="false"
+									subheader="Carga XML" press="btnItemDevSinPedido">
+									<TileContent>
+										<ImageContent src="sap-icon://customer-order-entry"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem5" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de Contratista" visible="false"
+									subheader="Carga XML" press="btnItemContratista">
+									<TileContent>
+										<ImageContent src="sap-icon://sales-order"/>
+									</TileContent>
+								</GenericTile>
+								<!--
+								</layout:HorizontalLayout>
+								<layout:HorizontalLayout id="TileContainerExpanded2" allowWrapping="true">
+								-->
+								<GenericTile id="idItem6" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de nota de crédito"
+									subheader="Carga XML" press="btnItemPedConDevo">
+									<TileContent>
+										<ImageContent src="sap-icon://order-status"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem10" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Resumen de facturas registradas"
+									press="btnItem10">
+									<TileContent>
+										<ImageContent src="sap-icon://customer-financial-fact-sheet"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem7" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de factura" press="btnItem2">
+									<TileContent>
+										<!--<ImageContent src="sap-icon://customer-financial-fact-sheet"/>-->
+										<NumericContent id="idItem7Registro" scale="R" value="0" valueColor="Neutral" indicator="Down"
+											icon="sap-icon://customer-financial-fact-sheet"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem8" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de Consignaciones" visible="false"
+									press="btnItemReporConsignacion">
+									<TileContent>
+										<ImageContent src="sap-icon://customer-financial-fact-sheet"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem11" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de suministros/HES"
+									press="btnItemVale">
+									<TileContent>
+										<ImageContent src="sap-icon://clinical-tast-tracker"/>
+									</TileContent>
+								</GenericTile>
+								<GenericTile id="idItem9" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Administrador de usuarios"
+									press="btnItemAdmiUsuarios">
+									<TileContent>
+										<ImageContent src="sap-icon://account"/>
+									</TileContent>
+								</GenericTile>
+							</HBox>
+						</FlexBox>
+
+
+
+
+					</HBox>
+					
+					<!-- <HBox height="80px">
+					</HBox> -->
+					<!--<FlexBox alignItems="Center" justifyContent="End" class="footer-content"> 
+                            <Image src="../img/ayuda.png"  alt="Rivercon" width="25rem"  press="f_open_ayuda" class="sapUiMediumMarginEnd"/>
+					</FlexBox>-->
+					
+				</content>
+				<footer>
+					<Bar class="footer_new">
+                   		<contentRight>
+
+                            <Image src="../img/chatbot2.png"  alt="Rivercon" width="25rem"  press="f_open_ayuda" class="sapUiMediumMargin"/>
+
+                    	</contentRight>
+                    </Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+	<Dialog id="ayudaDialog" title="Buzón de Ayuda" class="sapUiContentPadding" resizable="true" stretch="false" draggable="true">
+		<content>
+			<html:iframe id="ayudaIframe" width="450rem" height="600px" src="" frameborder="0">
+			</html:iframe>
+		</content>
+		<endButton>
+			<Button text="Cerrar" press="onCloseDialog" />
+		</endButton>
+	</Dialog>
+</mvc:View>

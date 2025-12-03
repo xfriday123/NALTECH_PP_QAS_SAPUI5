@@ -1,0 +1,26 @@
+{
+	"default": {
+		"_sap_ui_dt_Overlay_FocusColor": "#000",
+		"_sap_ui_dt_Overlay_TargetZoneColor": "#063B59",
+		"_sap_ui_dt_Overlay_SelectionColor": "#96bfe8",
+		"_sap_ui_dt_Overlay_CuttedColor": "#eff4f9",
+		"_sap_ui_dt_Overlay_CuttedBorder": "#063B59",
+		"_sap_ui_dt_Overlay_HighlightColor": "#063B59",
+		"_sap_ui_dt_Overlay_ActiveBG": "rgba(6,59,89,0.1)",
+		"_sap_ui_dt_ContextMenu_HoverBGColor": "rgba(178,178,178,0.5)",
+		"_sap_ui_dt_ContextMenu_OpenMenuBGColor": "#5dbdf2"
+	},
+	"scopes": {
+		"sapContrast": {
+			"_sap_ui_dt_Overlay_FocusColor": "#fff",
+			"_sap_ui_dt_Overlay_TargetZoneColor": "#91c8f6",
+			"_sap_ui_dt_Overlay_SelectionColor": "#accced",
+			"_sap_ui_dt_Overlay_CuttedColor": "#3f5161",
+			"_sap_ui_dt_Overlay_CuttedBorder": "#91c8f6",
+			"_sap_ui_dt_Overlay_HighlightColor": "#eff4f9",
+			"_sap_ui_dt_Overlay_ActiveBG": "rgba(145,200,246,0.1)",
+			"_sap_ui_dt_ContextMenu_HoverBGColor": "rgba(99,127,153,0.5)",
+			"_sap_ui_dt_ContextMenu_OpenMenuBGColor": "#496b8a"
+		}
+	}
+}

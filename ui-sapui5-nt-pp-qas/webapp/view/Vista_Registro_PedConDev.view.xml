@@ -1,0 +1,272 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:m="sap.m" xmlns:tnt="sap.tnt"
+	xmlns:layout="sap.ui.layout" xmlns:semantic="sap.f.semantic" xmlns:file="sap.ui.unified" xmlns:tab="sap.ui.table" xmlns:ux="sap.uxap"
+	xmlns:l="sap.ui.layout"
+	controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Registro_PedConDev" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App id="app">
+		<pages>
+			<Page showHeader="false">
+				<content>
+					<!-- <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo">
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="Start">
+                            <Image src="../img/sap-logo.svg" height="2rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+
+                        <FlexBox alignContent="Center" alignItems="Center"  justifyContent="Center">
+                            <Image src="../img/smart_provider_logo.png"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid"/>
+                            </layoutData>
+                        </FlexBox>
+                        
+                        <FlexBox alignContent="Center" alignItems="Center" justifyContent="End">
+                            <MenuButton icon="sap-icon://customer" id="menu_but_panel_title" text="Bienvenido {myParam>/usuarioLogin}" type="Default" class="sapUiTinyMarginEnd">
+                                <layoutData>
+                                    <OverflowToolbarLayoutData priority="NeverOverflow" />
+                                </layoutData>
+                                <Menu>
+                                    <MenuItem text="Cerrar sesión - {myParam>/usuarioLoginDescripcionRuc}" icon="sap-icon://log" press="onPress_logout" />  
+                                </Menu>
+                            </MenuButton>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+                    </FlexBox> -->
+					<core:Fragment fragmentName="nsntpp.uisapui5ntppqas.view.fragments.header" type="XML" />
+
+					<FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo_seleccion">
+						<Button class="sapUiTinyMargin" icon="sap-icon://navigation-left-arrow" press="btnInicio" type="Transparent" tooltip="Volver" /> 
+
+						<Label class="sapUiTinyMargin font_bolder" text="Registro de Pedido Con Devolución (Carga XML)"/>
+						
+						<HBox>
+							<Button id="idErrores" icon="sap-icon://message-popup" text="{myParam>/listErrores/length}" type="Transparent" press="btnErrores"/>
+							<Button id="idFacturar" icon="sap-icon://sales-order-item" text="Pre-registrar" type="Transparent" press="btnFacturarMesage"/>
+						</HBox>
+					</FlexBox>
+
+
+
+					<l:Splitter>
+						<Panel width="100%">
+							<VBox>
+								<FlexBox wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween">
+									<Label class="sapUiTinyMargin" text="RUC de la empresa :">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Label>
+									<Input id="txt_ruc_proveedor" value="{myParam>/usuarioRuc}" editable="false">
+										<layoutData>
+											<FlexItemData growFactor="2" />
+										</layoutData>
+									</Input>
+								</FlexBox>
+
+								<FlexBox  wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween">
+									<Label class="sapUiTinyMargin" text="RUC del proveedor :">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Label>
+									<Input id="txt_ruc_empresa" value="{myParam>/usuarioLogin}" editable="false">
+										<layoutData>
+											<FlexItemData growFactor="2" />
+										</layoutData>
+									</Input>
+								</FlexBox>
+
+
+								<FlexBox wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween">
+									<Label text="Doc. Referencia: " design="Bold" labelFor="idDocReferencia">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Label>
+									<Input id="idDocReferencia" value="" type="Text" placeholder="Ingrese Doc. Referencia" required="true" editable="true"
+										maxLength="16">
+										<layoutData>
+											<FlexItemData growFactor="2" />
+										</layoutData>
+									</Input>
+								</FlexBox>
+
+
+								<FlexBox wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween">
+									<Label text="Cargar XML: " design="Bold" labelFor="idXML" width="100%"/>
+									<Toolbar width="100%" id="idToolbar01">
+										<file:FileUploader id="idXML" name="myFileUpload" uploadUrl="upload/" tooltip="Subir Documento XML" width="100%" placeholder="Archivo XML"
+											change="change" fileType="XML" buttonText="Buscar" style="Transparent" icon="sap-icon://laptop"/>
+										
+									</Toolbar>
+									<Button text="Cargar XML" tooltip="Cargar XML en Tabla" id="idAnadirCargarXMLTabla" icon="sap-icon://excel-attachment" width="100%"
+										press="btnAnadirCargarXMLTabla" type="Transparent"/>
+								</FlexBox>
+							
+								<VBox>
+									<ScrollContainer height="740px" width="100%" horizontal="true" vertical="true" focusable="true">
+										<QuickViewCard id="quick_vc_registro_factura_pedcondev" pages="{path : 'myParam>/pages', templateShareable : 'true'}">
+											<QuickViewPage header="{myParam>header}" title="{myParam>title}"
+												titleUrl="{myParam>titleUrl}" groups="{path : 'myParam>groups', templateShareable : 'true'}" description="{myParam>description}">
+												<avatar>
+													<Avatar src="{myParam>icon}" displayShape="Circle" />
+												</avatar>
+												<QuickViewGroup elements="{path : 'myParam>/listItemCabeceraFactura', templateShareable : 'true'}">
+													<QuickViewGroupElement label="{myParam>label}" value="{myParam>value}"></QuickViewGroupElement>
+												</QuickViewGroup>
+											</QuickViewPage>
+										</QuickViewCard>
+									</ScrollContainer>
+								</VBox>
+							</VBox>
+							<layoutData>
+								<l:SplitterLayoutData size="34rem" />
+							</layoutData>
+						</Panel>
+						<Panel width="100%"> 
+							
+							<VBox class="sapUiResponsiveContentPadding sapUiResponsiveMargin">
+								<Panel expanded="true" headerText="Mensajes de validación Externa" expandable="true">
+									<FlexBox alignItems="Center" justifyContent="SpaceBetween">
+										<MessageStrip id="idValidacionFacySunat1" text="Estado del comprobante a la fecha de la consulta : SIN ASIGNAR" type="Information"
+											showIcon="true">
+											<layoutData> <FlexItemData growFactor="1" baseSize="0" backgroundDesign="Solid" styleClass="sapUiTinyMargin" /> </layoutData>
+										</MessageStrip>
+										<MessageStrip id="idValidacionFacySunat2" text="Estado del contribuyente a la fecha de emisión : SIN ASIGNAR" type="Information"
+											showIcon="true">
+											<layoutData> <FlexItemData growFactor="1" baseSize="0" backgroundDesign="Solid" styleClass="sapUiTinyMargin" /> </layoutData>
+										</MessageStrip>
+										<MessageStrip id="idValidacionFacySunat3" text="Validar Factura con la SUNAT" type="Information" showIcon="true">
+											<layoutData> <FlexItemData growFactor="1" baseSize="0" backgroundDesign="Solid" styleClass="sapUiTinyMargin" /> </layoutData>
+										</MessageStrip>
+
+									</FlexBox>
+								</Panel>
+
+								<Panel expanded="true" headerText="Mensajes de validación Interna" expandable="true">
+									<FlexBox alignItems="Center" justifyContent="SpaceBetween">
+										<MessageStrip id="idValidacionFacAsig" text="Condición de domicilio a la fecha de emisión : SIN ASIGNAR" type="Information" showIcon="true">
+											<layoutData> <FlexItemData growFactor="1" baseSize="0" backgroundDesign="Solid" styleClass="sapUiTinyMargin" /> </layoutData>
+										</MessageStrip>
+										<MessageStrip id="idValidacionDoc" text="" type="Information" showIcon="true">
+											<layoutData> <FlexItemData growFactor="1" baseSize="0" backgroundDesign="Solid" styleClass="sapUiTinyMargin" /> </layoutData>
+										</MessageStrip>
+									</FlexBox>
+								</Panel>
+
+
+								<Toolbar height="auto" class="sapUiSmallMargin">
+									<core:Icon src="sap-icon://activity-items" alt="Cart" size="1.25rem"/>
+									<Title text="Detalle de la Factura"/>
+									<ToolbarSpacer/>
+									<Button text="Asignar" id="idAsignar" icon="sap-icon://search" press="btnBuscarItem2" type="Transparent"/>
+									<Label text="Tipo de carga : " design="Bold" textAlign="Right"/>
+									<ComboBox id="idComboTipo" items="{ path: 'myParam>/tipoValeIngresoD'}" width="200px" selectionChange="changeCargaTipo"
+										placeholder="Seleccione tipo de vale de ingreso ..." required="true" valueStateText="Se requiere seleccionar un vale de ingreso.">
+										<core:Item key="{myParam>opcion}" text="{myParam>opcion} | {myParam>descripcion}"/>
+									</ComboBox>
+									<Title text="N° Registros ( {myParam>/listItemDetalleFactura/length} )" titleStyle="H4" visible="false"/>
+								</Toolbar>
+								<Table id="idTableItemDetalleFac" items="{myParam>/listItemDetalleFactura}" growing="true" growingThreshold="4" growingScrollToLoad="false"> 
+									<columns> <Column width="8%"><Text text="Posición" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="Código" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="19%"><Text text="Descripción" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="UM" tooltip="Unidad de Medida" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="Cantidad" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="P.U. x Item" tooltip="Precio Unitario por Item" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="P.V. x Item" tooltip="Precio Venta x Item" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="P. Sin IGV" tooltip="Precio Sin IGV" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="Valor Neto" class="myCustomText_table" /></Column> </columns>
+									<columns> <Column width="9%"><Text text="Afect. al IGV x Item" tooltip="Afectación al IGV x Item" class="myCustomText_table" /></Column> </columns>
+									
+									<items>
+										<ColumnListItem vAlign="Middle" type="Navigation"> 
+											<cells> <Text text="{myParam>clistItemDetalleFacturaPosicion}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaCodigo}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaDescripcion}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaUniMedida}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaCantidad}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaPreUnixItem}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaPreVenxItem}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaValorVenxItem}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaValortotalNetoXItem}" class="myCustomText_table" /> </cells>
+											<cells> <Text text="{myParam>clistItemDetalleFacturaAfectacionIGV}" class="myCustomText_table" /> </cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+
+								<Panel expanded="true" headerText="Sustentos" expandable="false">
+
+									<Toolbar height="120px" width="100%" >
+										<layout:VerticalLayout width="20%">
+											<Label text="Documentos Sustentos" design="Bold"/>
+											<Button text="Cargar" id="idAnadirDocSus" icon="sap-icon://documents" width="100%" press="btnAnadirDocSus2" type="Transparent"/>
+										</layout:VerticalLayout>
+										<layout:VerticalLayout width="20%">
+											<Label text="Código detracción: " design="Bold"/>
+											<ComboBox id="idCodigoDetra" width="100%" placeholder="Seleccione código detracción ..." enabled="false">
+												<core:Item key="NA" text="NA - No Aplica"/>
+												<core:Item key="1" text="1 - Azúcar 10%"/>
+												<core:Item key="2" text="2 - Arroz pilado 3.85%"/>
+												<core:Item key="3" text="3 - Alcohol etílico 10%"/>
+												<core:Item key="4" text="4 - Recursos hidrobiológicos 4%"/>
+												<core:Item key="5" text="5 - Maíz amarillo duro 4%"/>
+												<core:Item key="6" text="6 - Carnes y despojos comestibles 4%"/>
+												<core:Item key="7" text="7 - Caña de azúcar 10%"/>
+												<core:Item key="8" text="8 - Madera 4%"/>
+												<core:Item key="9" text="9 - Arena y piedra 10%"/>
+												<core:Item key="10" text="10 - Residuos, subprod., desechos, etc. 15%"/>
+												<core:Item key="11" text="11 - Bienes gravados IGV - RE 10%"/>
+												<core:Item key="12" text="12 - Interm. laboral y tercerizacion 12%"/>
+												<core:Item key="16" text="16 - Aceite de pescado 10%"/>
+												<core:Item key="17" text="17 - Harina,Polvo,pellets pescad,crust,mol 4%"/>
+												<core:Item key="19" text="19 - Arrendamiento de bienes 10%"/>
+												<core:Item key="20" text="20 - Mant. y reparación de Bs. Muebles 12%"/>
+												<core:Item key="21" text="21 - Movimiento de carga 10%"/>
+												<core:Item key="22" text="22 - Otros servicios empresariales 12%"/>
+												<core:Item key="23" text="23 - Leche 4%"/>
+												<core:Item key="24" text="24 - Comisión mercantil 10%"/>
+												<core:Item key="25" text="25 - Fabricación de Bienes por encargo 10%"/>
+												<core:Item key="26" text="26 - Servicio transporte personas 10%"/>
+												<core:Item key="27" text="27 - Servicio transporte bienes 4%"/>
+												<core:Item key="30" text="30 - Contratos de construcción 4%"/>
+												<core:Item key="31" text="31 - Oro gravado con IGV 10%"/>
+												<core:Item key="34" text="34 - Minerales metálicos no auriferos 10%"/>
+												<core:Item key="35" text="35 - Bienes exonerados del IGV 1.5%"/>
+												<core:Item key="36" text="36 - Oro y demás minerales exon. IGV 1.5%"/>
+												<core:Item key="37" text="37 - Demás servicios gravados con IGV 12%"/>
+												<core:Item key="39" text="39 - Minerales no metálicos 10%"/>
+												<core:Item key="32" text="32 - Páprika y otros frutos de  los génetos capscicum o pimienta"/>
+												<core:Item key="41" text="41 - Plomo"/>
+											</ComboBox>
+										</layout:VerticalLayout>
+										<layout:VerticalLayout width="15%">
+											<Label text="Total descuentos: " design="Bold" labelFor="idTotalDescuentos"/>
+											<Input id="idTotalDescuentos" value="" type="Text" placeholder="" required="false" width="100%" editable="false"/>
+										</layout:VerticalLayout>
+										<layout:VerticalLayout width="15%">
+											<Label text="Total IGV: " design="Bold" labelFor="idTotalIGV"/>
+											<Input id="idTotalIGV" value="" type="Text" placeholder="" required="false" width="100%" editable="false"/>
+										</layout:VerticalLayout>
+										<layout:VerticalLayout width="15%">
+											<Label text="Valor total: " design="Bold" labelFor="idImporteTotal"/>
+											<Input id="idImporteTotal" value="" type="Text" placeholder="" required="false" width="100%" editable="false"/>
+										</layout:VerticalLayout>
+										<layout:VerticalLayout width="15%">
+											<Label text="Valor total sin IGV: " design="Bold" labelFor="idImporteTotalIGV"/>
+											<Input id="idImporteTotalIGV" value="" type="Text" placeholder="" required="false" width="100%" editable="false"/>
+										</layout:VerticalLayout>
+									</Toolbar>
+								</Panel>						
+							</VBox>
+						</Panel>
+					</l:Splitter> 
+
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

@@ -1,0 +1,139 @@
+/*
+.sapUiLoSplitterH.sapUiLoSplitter>.sapUiLoSplitterContent {
+    white-space: normal;
+    display: inline-block;
+    vertical-align: top;
+    height: 100% !important
+}
+*/
+
+/*
+.sapMPanelContent {
+    padding: 0.1rem 1rem !important;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit
+}
+*/
+
+/* Enter your custom styles here */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 78%;
+    /* Asegura que el contenedor ocupe toda la altura visible */
+}
+
+.main-container>*:not(.footer-content) {
+    flex: 1;
+    /* Permite que el contenido principal ocupe el espacio disponible */
+}
+
+.footer-content {
+    padding: 1rem;
+    /* Ajusta el espaciado según sea necesario */
+}
+
+.sapMImgFocusable:focus {
+    outline: none !important;
+} /* Ajusta la lina azul */
+
+.page_background_img {
+    /*background-color: white;*/
+    background-image: url('../img/fondoprincipal_SP_1.jpg');
+    background-size: 100% 100%;
+    opacity: 90%;
+}  /*fondo */
+
+.text_green_tutorial {
+    color: #1B998B; /*color naltc  */
+}
+
+.sapMMsgStripMessage>.sapMText {
+    font-size: 11px !important;     /*letra de mensajes de validacion  */
+}
+
+.sapMMsgStripInformation {
+    background-color: #CCE6FF !important; /*fondo color naltc*/
+}
+
+.sapFAvatarColorAccent6 {
+    background-color: #E2E2E2 !important; /*fondo color naltc xml avatar*/
+}
+
+.bg_fondo {
+    background-image: url('../img/header-bg.jpg');
+    background-repeat: none;
+    background-size: cover;
+    padding: 20px 0;
+    height: 50px;
+    /*border-bottom: 10px solid #40a6e9;*/
+    /*border-bottom: 10px solid#7fd0ff;*/
+    border-bottom: 10px solid#cce6ff;  
+    
+} /* fondo arriba */
+
+
+
+
+/*
+.sidenav {
+    height: 100%;
+    position: fixed;
+    background-color: white;
+    opacity: 97%;
+}
+*/
+
+
+
+/* Estilo footer transparente */
+.footer_new.sapMBar {
+    background-color: #fff0 !important;
+}
+
+
+.sapUiSizeCompact .sapMPageFooter .sapMIBar {
+    height: 6rem;
+}
+
+.sapUiSizeCompact .sapMIBar .sapMBarLeft,
+.sapUiSizeCompact .sapMPageFooter .sapMIBar .sapMBarLeft,
+.sapMBarRight,
+.sapUiSizeCompact .sapMPageFooter .sapMIBar .sapMBarRight,
+.sapMBarPH,
+.sapUiSizeCompact .sapMPageFooter .sapMIBar .sapMBarPH {
+    height: 6rem;
+}
+
+html.sap-desktop .sapMIBar.sapMFooter-CTX {
+    background-color: #fff;
+    border-top: none !important;
+}
+/*LLM-28082024*/
+/*
+.sapMMsgStripIcon~.sapMMsgStripMessage {
+    margin-left: 0.8rem;
+}
+*/
+.sapMPanelContent {
+    padding: 0.1rem 1rem !important;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+}
+.myCustomText_table {
+    font-size: 11px !important;
+}
+.sapMMsgStripIcon~.sapMMsgStripMessage {
+    margin-left: 0.8rem !important;
+}
+/*.sapMPage>section.sapMPageEnableScrolling {
+    overflow-y: clip !important;
+    will-change: scroll-position;
+}*/
+.sidenav {
+    height: 100%;
+    position: fixed;
+    background-color: white;
+    opacity: 97%;
+  }
+/*LLM-28082024*/

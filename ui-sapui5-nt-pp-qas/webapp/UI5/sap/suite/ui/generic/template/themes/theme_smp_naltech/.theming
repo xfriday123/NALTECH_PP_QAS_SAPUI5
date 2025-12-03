@@ -1,0 +1,39 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/suite/ui/generic/template.sap_belize": "1.127.1",
+		"UI5.sap/suite/ui/generic/template": "1.127.1",
+		"UI5": "1.127.1"
+	},
+	"sEntity": "Theme",
+	"sId": "theme_smp_naltech",
+	"sLabel": "Custom Belize Naltech SmartProvider",
+	"sVendor": "Ludwig Angel",
+	"oExtends": "UI5.sap/suite/ui/generic/template.sap_belize",
+	"aBundled": [
+		"theme_smp_naltech--Contrast"
+	],
+	"sTextDirections": "LTR",
+	"sType": "STANDARD",
+	"sThemability": "PUBLIC",
+	"mCssScopes": {
+		"library": {
+			"sEmbeddingMethod": "APPEND",
+			"aScopes": [
+				{
+					"sLabel": "Contrast",
+					"sSelector": "sapContrast",
+					"sThemeIdSuffix": "Contrast",
+					"sThemability": "PUBLIC",
+					"aThemabilityFilter": [
+						"Color"
+					],
+					"rExcludeSelector": "\\.sapContrastPlus\\W",
+					"sEmbeddedFile": "theme_smp_naltech--Contrast.library",
+					"sEmbeddedCompareFile": "library"
+				}
+			],
+			"sBaseFile": "library"
+		}
+	},
+	"sReleaseStage": "GENERAL_AVAILABILITY"
+}
